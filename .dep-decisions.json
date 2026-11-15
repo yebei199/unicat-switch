@@ -1,0 +1,8 @@
+{
+  "node:playwright-core": {
+    "version": "1.65.1",
+    "verdict": "upgrade",
+    "reason": "用户同意，兼容补丁",
+    "date": "2026-11-15"
+  }
+}

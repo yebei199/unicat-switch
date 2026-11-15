@@ -20,13 +20,13 @@ bun run record   # re-record docs/demo.gif (frame-stepped screenshots; needs Chr
 
 ## How it works
 
-| Layer | Files | What it does |
-|---|---|---|
-| Scene | `src/scene.ts`, `src/sky.ts` | Composites a 224×96 float canvas: sky gradient, sun, moon, stars, clouds, the relit foreground, lamplight, the cat |
-| Dither | `src/dither.ts` | 4×4 Bayer ordered dithering, quantized in gamma space; the dotted sky bands and grainy glow come from here |
-| Glass | `src/glass.ts` | WebGL: nearest-neighbour upscale, pill mask and inner shadow, spherical refraction via `asin(r)` with chromatic split, fresnel and specular |
-| Motion | `src/main.ts`, `src/spring.ts` | An underdamped spring drives the ball (it overshoots), a slower critically damped one drives the sky; velocity-based squash and stretch, the ball leans toward the cursor on hover and shrinks when pressed. Drag slowly and the sky follows the ball; on release a fast flick goes by direction, otherwise to the nearer side |
-| Character | `src/cat.ts` | The cat walking between the tree and the doorstep |
+| Layer     | Files                          | What it does                                                                                                                                                                                                                                                                                                                   |
+| --------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Scene     | `src/scene.ts`, `src/sky.ts`   | Composites a 224×96 float canvas: sky gradient, sun, moon, stars, clouds, the relit foreground, lamplight, the cat                                                                                                                                                                                                             |
+| Dither    | `src/dither.ts`                | 4×4 Bayer ordered dithering, quantized in gamma space; the dotted sky bands and grainy glow come from here                                                                                                                                                                                                                     |
+| Glass     | `src/glass.ts`                 | WebGL: nearest-neighbour upscale, pill mask and inner shadow, spherical refraction via `asin(r)` with chromatic split, fresnel and specular                                                                                                                                                                                    |
+| Motion    | `src/main.ts`, `src/spring.ts` | An underdamped spring drives the ball (it overshoots), a slower critically damped one drives the sky; velocity-based squash and stretch, the ball leans toward the cursor on hover and shrinks when pressed. Drag slowly and the sky follows the ball; on release a fast flick goes by direction, otherwise to the nearer side |
+| Character | `src/cat.ts`                   | The cat walking between the tree and the doorstep                                                                                                                                                                                                                                                                              |
 
 A single time parameter `t` (0 day → 0.5 dusk → 1 night) drives everything: sky, lighting, page background and the
 bezel glow are all functions of it (`src/daylight.ts`).
