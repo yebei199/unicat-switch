@@ -60,7 +60,7 @@ version, the clouds and stars don't drift while it sits still. A frame at 270 px
 
 ## License
 
-AGPL-3.0-only, with additional terms under section 7 (see `LICENSE`). Covers both the code and the images in `art/`.
+AGPL-3.0-only, with additional terms under section 7 (see `LICENSE` and `NOTICE`). Covers both the code and the images in `art/`.
 
 The additional terms require every derivative work to preserve the attribution `Based on Unicat Switch by yebei199 - https://github.com/yebei199/unicat-switch`, and to show it in its about or legal notice if it has a user interface. Modified versions must be marked as changed and must not be presented as the original Unicat Switch.
 
