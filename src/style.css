@@ -46,3 +46,17 @@ body {
   aspect-ratio: 224 / 96;
   border-radius: 999px;
 }
+
+footer {
+  position: fixed;
+  inset: auto 0 12px;
+  text-align: center;
+  font:
+    12px / 1.4 system-ui,
+    sans-serif;
+  color: #8a7f68;
+}
+
+footer a {
+  color: inherit;
+}
