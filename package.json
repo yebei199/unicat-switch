@@ -10,8 +10,8 @@
     "check": "tsc && biome check ."
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.7",
-    "@types/bun": "^1.4.4",
-    "playwright-core": "1.65.1"
+    "@biomejs/biome": "2.6.10",
+    "@types/bun": "^1.4.5",
+    "playwright-core": "1.65.2"
   }
 }

@@ -1,8 +1,20 @@
 {
-  "node:playwright-core": {
-    "version": "1.65.1",
+  "node:@biomejs/biome": {
+    "version": "2.6.10",
     "verdict": "upgrade",
-    "reason": "用户同意，兼容补丁",
-    "date": "2026-11-15"
+    "reason": "用户同意，兼容补丁（2026-12-04）",
+    "date": "2026-12-04"
+  },
+  "node:@types/bun": {
+    "version": "1.4.5",
+    "verdict": "upgrade",
+    "reason": "用户同意，兼容补丁（2026-12-04）",
+    "date": "2026-12-04"
+  },
+  "node:playwright-core": {
+    "version": "1.65.2",
+    "verdict": "upgrade",
+    "reason": "用户同意，兼容补丁（2026-12-04）",
+    "date": "2026-12-04"
   }
 }
