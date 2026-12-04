@@ -13,5 +13,5 @@
     "verbatimModuleSyntax": true,
     "skipLibCheck": true
   },
-  "include": ["src", "scripts", "slint/compare"]
+  "include": ["src", "scripts", "test", "slint/compare"]
 }

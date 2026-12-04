@@ -2,12 +2,18 @@
   "name": "unicat-switch",
   "private": true,
   "type": "module",
+  "license": "AGPL-3.0-only",
+  "exports": {
+    ".": "./src/lib.ts"
+  },
   "scripts": {
     "dev": "bun --hot ./index.html",
     "build": "bun build ./index.html --outdir dist --minify",
     "art": "bun scripts/art.ts",
     "record": "bun scripts/record.ts",
-    "check": "tsc && biome check ."
+    "check": "tsc && biome check .",
+    "embed": "bun scripts/embed-art.ts",
+    "test": "bun test"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",

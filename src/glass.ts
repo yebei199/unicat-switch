@@ -54,6 +54,14 @@ void main() {
 /** 球心与两个半轴，单位是画布设备像素，原点左上。 */
 export type Ball = { x: number; y: number; rx: number; ry: number };
 
+/** 把一帧场景画到画布上：Glass（WebGL 折射）或 Flat（2D 退路，flat.ts）。 */
+export interface Renderer {
+  readonly canvas: HTMLCanvasElement;
+  /** 什么都不画（连 2D 画布也没有）：画布底下的天色留着。 */
+  readonly blank?: true;
+  draw(scene: ImageData, ball: Ball, night: number): void;
+}
+
 function compile(gl: WebGLRenderingContext, type: number, source: string): WebGLShader {
   const shader = gl.createShader(type);
   if (!shader) throw new Error('createShader failed');
@@ -63,7 +71,7 @@ function compile(gl: WebGLRenderingContext, type: number, source: string): WebGL
   return shader;
 }
 
-export class Glass {
+export class Glass implements Renderer {
   private readonly gl: WebGLRenderingContext;
   private readonly uniforms: Record<'res' | 'ball' | 'night', WebGLUniformLocation | null>;
 
@@ -100,6 +108,8 @@ export class Glass {
     const { gl, canvas } = this;
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, scene);
+    // 画布比场景小（嵌在页头里的小开关）时缩小取样用线性，最近邻缩小会把抖动的像素画打成噪点；放大照旧最近邻。
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, canvas.width < scene.width ? gl.LINEAR : gl.NEAREST);
     gl.uniform2f(this.uniforms.res, canvas.width, canvas.height);
     gl.uniform4f(this.uniforms.ball, ball.x, ball.y, ball.rx, ball.ry);
     gl.uniform1f(this.uniforms.night, night);

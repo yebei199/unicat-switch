@@ -18,3 +18,4 @@ await $`magick ${SRC}/cat-sit.png ${KEY} ${TRIM} ${CAT} -resize x18 ${HARD} ${RE
 // 走路图是一行等宽 4 帧：整体裁边后等分再缩放，四帧同宽同高、脚底对齐。
 await $`magick ${SRC}/cat-walk.png ${KEY} ${TRIM} -crop 4x1@ +repage ${CAT} -resize x15 ${HARD} +append ${REMAP} ${OUT}/cat-walk.png`;
 await $`rm ${PALETTE}`;
+await $`bun scripts/embed-art.ts`;
