@@ -16,8 +16,8 @@
     "test": "bun test"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
-    "@types/bun": "^1.4.5",
-    "playwright-core": "1.65.2"
+    "@biomejs/biome": "2.6.12",
+    "@types/bun": "^1.5.0",
+    "playwright-core": "1.66.1"
   }
 }

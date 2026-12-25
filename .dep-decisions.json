@@ -1,20 +1,20 @@
 {
   "node:@biomejs/biome": {
-    "version": "2.6.10",
+    "version": "2.6.12",
     "verdict": "upgrade",
-    "reason": "用户同意，兼容补丁（2026-12-04）",
-    "date": "2026-12-04"
+    "reason": "用户 2026-12-26 同意，兼容升级",
+    "date": "2026-12-26"
   },
   "node:@types/bun": {
-    "version": "1.4.5",
+    "version": "1.5.0",
     "verdict": "upgrade",
-    "reason": "用户同意，兼容补丁（2026-12-04）",
-    "date": "2026-12-04"
+    "reason": "用户 2026-12-26 同意，兼容升级",
+    "date": "2026-12-26"
   },
   "node:playwright-core": {
-    "version": "1.65.2",
+    "version": "1.66.1",
     "verdict": "upgrade",
-    "reason": "用户同意，兼容补丁（2026-12-04）",
-    "date": "2026-12-04"
+    "reason": "用户 2026-12-26 同意，兼容升级",
+    "date": "2026-12-26"
   }
 }
