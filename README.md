@@ -11,11 +11,11 @@ tuxedo cat walks from the tree back to the doorstep. Click again: morning comes 
 ## Run
 
 ```sh
-bun install      # dev dependencies are only @types/bun and playwright-core (for recording the GIF)
+bun install      # dev dependencies only: types, biome, vitest, and playwright-core for recording the GIF
 bun run dev      # dev server, http://localhost:3000 by default
 bun run build    # static build into dist/
 bun run check    # tsc + biome
-bun test         # src/art.ts is in sync with art/*.png
+bun run test     # src/art.ts is in sync with art/*.png
 bun run record   # re-record docs/demo.gif (frame-stepped screenshots; needs Chrome and ffmpeg)
 ```
 
@@ -55,7 +55,7 @@ view.destroy();
   wide; set its `width` and the bezel, padding and shadows scale with it (container query units). The focus ring color
   is `--unicat-focus` on the host (custom properties inherit into the shadow root). On touch screens
   (`pointer: coarse`) a switch shorter than 44 px gets a transparent hit area extended to 44 px tall.
-- The art is embedded in `src/art.ts` as base64 PNGs (`bun run embed` regenerates it from `art/*.png`; `bun test` checks
+- The art is embedded in `src/art.ts` as base64 PNGs (`bun run embed` regenerates it from `art/*.png`; `bun run test` checks
   they match) and decoded with `createImageBitmap`, so there are no asset URLs to serve and a page's CSP `img-src` does
   not apply.
 - Without WebGL (disabled, no driver, or the context is lost) it falls back to a 2D canvas (`src/flat.ts`): the same

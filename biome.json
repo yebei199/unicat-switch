@@ -7,6 +7,12 @@
     "rules": {
       "complexity": {
         "noExcessiveCognitiveComplexity": { "level": "error", "options": { "maxAllowedComplexity": 15 } }
+      },
+      "style": {
+        "noRestrictedImports": {
+          "level": "error",
+          "options": { "paths": { "bun:test": "Tests run on Vitest: import from vitest." } }
+        }
       }
     }
   }

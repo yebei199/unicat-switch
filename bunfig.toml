@@ -1,0 +1,3 @@
+# Tests run on Vitest (`bun run test`); a habitual `bun test` has to fail at once.
+[test]
+preload = ["./test/no-bun-test.ts"]
